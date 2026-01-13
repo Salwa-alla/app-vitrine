@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("http://localhost:3001"),
+  title: "NextVibe Auto — Vitrine automobile",
+  description: "Vitrine automobile moderne : modèles, services et contact.",
+  keywords: ["vitrine", "automobile", "voitures", "services auto", "contact"],
+  alternates: {
+    canonical: "http://localhost:3001/",
+  },
+  openGraph: {
+    title: "NextVibe Auto",
+    description: "Vitrine automobile moderne : modèles, services et contact.",
+    url: "http://localhost:3001/",
+    siteName: "NextVibe Auto",
+    type: "website",
+    images: [
+      {
+        url: "/vercel.svg",
+        width: 1200,
+        height: 630,
+        alt: "NextVibe Auto",
+      },
+    ],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NextVibe Auto",
+    description: "Vitrine automobile moderne : modèles, services et contact.",
+    images: ["/vercel.svg"],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="fr">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
+      >
+        <Header />
+        <main className="flex-grow">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
